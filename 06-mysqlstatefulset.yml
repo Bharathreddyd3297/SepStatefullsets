@@ -5,7 +5,7 @@ metadata:
   namespace: dev
 spec:
   serviceName: mysql
-  replica: 1
+  replicas: 1
   selector:
     matchLabels:
       app: mysql
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: mysql
-          images: mysql:8.0
+          image: mysql:8.0
           ports:
             - containerPort: 3306
           env:
@@ -31,9 +31,9 @@ spec:
                 - sh
                 - -c
                 - mysqladmin ping -h 127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD"
-              initialDelaySeconds: 15
-              periodSeconds: 5
-          vomulmeMounts:
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          volumeMounts:
             - name: data
               mountPath: /var/lib/mysql
   volumeClaimTemplates:
