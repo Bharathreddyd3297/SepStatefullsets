@@ -8,7 +8,7 @@ spec:
     - ReadWriteOnce
   volumeName: mysql-pv-0
   storageClassName: ""
-  resource:
+  resources:
     requests:
       storage: 5Gi
 ---
@@ -22,7 +22,7 @@ spec:
     - ReadWriteOnce
   volumeName: mysql-pv-1
   storageClassName: ""
-  resource:
+  resources:
     requests:
       storage: 5Gi
 ---
@@ -36,6 +36,6 @@ spec:
     - ReadWriteOnce
   volumeName: mysql-pv-2
   storageClassName: ""
-  resource:
+  resources:
     requests:
       storage: 5Gi
